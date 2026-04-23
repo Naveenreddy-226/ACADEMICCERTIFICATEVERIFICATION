@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blockchain Certificate System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🎓 Blockchain Certificate Verification</h1>
+</header>
+
+<nav>
+  <button onclick="showSection('create')">Create</button>
+  <button onclick="showSection('admin')">Revoke / Reissue</button>
+  <button onclick="showSection('verify')">Verify PDF</button>
+  <button onclick="showSection('list')">All Certificates</button>
+</nav>
+
+<main>
+
+  <!-- CREATE CERTIFICATE -->
+  <section id="create" class="section">
+    <h2>Create Certificate</h2>
+
+    <form id="createForm">
+      <input id="id" placeholder="Certificate ID" required />
+      <input id="student" placeholder="Student Name" required />
+      <input id="course" placeholder="Course" required />
+      <input id="university" placeholder="University" required />
+      <input id="issueDate" type="date" required />
+      <input id="grade" placeholder="Grade" required />
+      <input id="issuedBy" placeholder="Issued By" required />
+      <button type="submit">Create Certificate</button>
+    </form>
+
+    <p id="createResult" class="result"></p>
+  </section>
+
+  <!-- ADMIN: REVOKE + REISSUE -->
+  <section id="admin" class="section hidden">
+    <h2>Admin Actions</h2>
+
+    <div class="card">
+      <h3>🚫 Revoke Certificate</h3>
+      <input id="revokeId" placeholder="Certificate ID">
+      <button class="danger" onclick="revokeCertificate()">Revoke</button>
+      <p id="revokeResult" class="result"></p>
+    </div>
+
+    <div class="card">
+      <h3>🔁 Reissue Certificate</h3>
+
+      <input id="oldId" placeholder="Old Certificate ID">
+      <input id="rStudent" placeholder="Student Name">
+      <input id="rCourse" placeholder="Course">
+      <input id="rUniversity" placeholder="University">
+      <input id="rIssueDate" type="date">
+      <input id="rGrade" placeholder="Grade">
+      <input id="rIssuedBy" placeholder="Issued By">
+
+      <button onclick="reissueCertificate()">Reissue</button>
+      <p id="reissueResult" class="result"></p>
+    </div>
+  </section>
+
+  <!-- VERIFY PDF -->
+  <section id="verify" class="section hidden">
+    <h2>Verify Certificate PDF</h2>
+
+    <input id="verifyId" placeholder="Certificate ID" />
+    <input type="file" id="pdfFile" accept="application/pdf" />
+    <button onclick="verifyPDF()">Verify PDF</button>
+
+    <p id="verifyResult" class="result"></p>
+  </section>
+
+  <!-- LIST CERTIFICATES -->
+  <section id="list" class="section hidden">
+    <h2>All Certificates</h2>
+
+    <button onclick="loadCertificates()">Load Certificates</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Course</th>
+          <th>University</th>
+          <th>Status</th>
+          <th>PDF</th>
+          <th>Verify</th>
+        </tr>
+      </thead>
+      <tbody id="certTable"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
