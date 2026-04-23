@@ -1,0 +1,54 @@
+ 1505  ./network.sh down
+ 1506  docker system prune -af
+ 1507  ./network.sh up createChannel -c mychannel -ca
+ 1508  export FABRIC_CFG_PATH=$PWD/../config
+ 1509  source scripts/envVar.sh
+ 1510  setGlobals 1
+ 1511  export CC_NAME=certificate_chaincode
+ 1512  export CC_VERSION=1.0
+ 1513  export CC_PATH=../asset-transfer-basic/chaincode-go
+ 1514  export CC_LANG=golang
+ 1515  export CC_LABEL=${CC_NAME}_${CC_VERSION}
+ 1516  peer lifecycle chaincode package ${CC_NAME}.tar.gz --path ${CC_PATH} --lang ${CC_LANG} --label ${CC_LABEL}
+ 1517  peer lifecycle chaincode install ${CC_NAME}.tar.gz
+ 1518  docker pull hyperledger/fabric-ccenv:3.1
+ 1519  peer lifecycle chaincode install ${CC_NAME}.tar.gz
+ 1520  setGlobals 2
+ 1521  peer lifecycle chaincode install ${CC_NAME}.tar.gz
+ 1522  peer lifecycle chaincode queryinstalled
+ 1523  peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" --channelID mychannel --name ${CC_NAME} --version ${CC_VERSION} --package-id certificate_chaincode_1.0:48e296999b8635ec58863cb12f30a1fa42730becbdfee16383e47b9cab1dffc3, Label: certificate_chaincode_1.0 --sequence
+ 1524  peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" --channelID mychannel --name ${CC_NAME} --version ${CC_VERSION} --package-id certificate_chaincode_1.0:48e296999b8635ec58863cb12f30a1fa42730becbdfee16383e47b9cab1dffc3  --sequence 1
+ 1525  setGlobals 2
+ 1526  peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" --channelID mychannel --name ${CC_NAME} --version ${CC_VERSION} --package-id certificate_chaincode_1.0:48e296999b8635ec58863cb12f30a1fa42730becbdfee16383e47b9cab1dffc3  --sequence 1
+ 1527  setGlobals 1
+ 1528  peer lifecycle chaincode commit -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" --channelID mychannel --name ${CC_NAME} --version ${CC_VERSION} --sequence 1 --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt"
+ 1529  cd ..
+ 1530  cd certificate-backend/
+ 1531  ls
+ 1532  node app.js
+ 1533  docker ps
+ 1534  cd ..
+ 1535  cd test-network
+ 1536  peer chaincode invoke   -o localhost:7050   --ordererTLSHostnameOverride orderer.example.com   --tls   --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem"   -C mychannel   -n ${CC_NAME}   --peerAddresses localhost:7051   --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt"   --peerAddresses localhost:9051   --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt"   -c '{"Args":["CreateCertificate","2","Naveen","BTech AI&DS","SRKR Engineering College","2026","A","Admin","2345678sdfghj4567uikbvftyj"]}'
+ 1537  peer chaincode query -C mychannel -n ${CC_NAME} -c '{"Args":["VerifyCertificate","2"]}'
+ 1538  cd fabric/fabric-samples/test-network
+ 1539  clear
+ 1540  ./network.sh up
+ 1541  d ..
+ 1542  cd ..
+ 1543  ls
+ 1544  cd certificate-backend/
+ 1545  ls
+ 1546  cd app.js
+ 1547  node app.js
+ 1548  cd ..
+ 1549  cd test-network
+ 1550  export CC_NAME=certificate_chaincode        # Your chaincode name
+ 1551  setGlobals 1
+ 1552  history
+ 1553  ./network.sh up createChannel -ca
+ 1554  source scripts/envVar.sh
+ 1555  export CC_NAME=certificate_chaincode
+ 1556  setGlobals 1
+ 1557  peer chaincode invoke -o localhost:7050   --ordererTLSHostnameOverride orderer.example.com   --tls   --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem"   -C mychannel -n ${CC_NAME}   --peerAddresses localhost:7051   --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt"   --peerAddresses localhost:9051   --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt"   -c '{"function":"CreateCertificate","Args":["2","Naveen","BTech AI&DS","SRKR Engineering College","2026","A","Admin"]}'
+ 1558  history
